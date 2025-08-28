@@ -1,0 +1,18 @@
+// @use "tailwindcss/base";
+@use './reset.scss';
+@use './themes/theme.css';
+@use "primeng/resources/primeng.css";
+@import './variaveis.scss';
+@import './cores.scss';
+@import './fontes.scss';
+@import "tailwindcss/utilities";
+
+html {
+    font-size: 14px;
+    color: $greyscale-110;
+}
+
+*:not(.material-icons-outlined){
+    font-family: 'caixastd-regular';
+}
+

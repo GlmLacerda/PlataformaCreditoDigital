@@ -4,6 +4,10 @@
   "newProjectRoot": "projects",
   "projects": {
     "PortalWebPJ": {
+      "i18n": {
+        "sourceLocale":"pt"
+      },
+      
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
@@ -12,12 +16,20 @@
       },
       "root": "",
       "sourceRoot": "src",
-      "prefix": "app",
       "architect": {
-        "build": {
+        
+        "build": {      
+          
           "builder": "@angular-devkit/build-angular:application",
           "options": {
-            "outputPath": "dist/portal-web-pj",
+            "stylePreprocessorOptions": {
+              "includePaths": [
+                "src",
+                "src/styles",
+                "./node_modules"
+              ]
+            },
+            "outputPath": "dist/plataforma-credito-digital",
             "index": "src/index.html",
             "browser": "src/main.ts",
             "polyfills": [
@@ -26,11 +38,14 @@
             "tsConfig": "tsconfig.app.json",
             "inlineStyleLanguage": "scss",
             "assets": [
-              "src/favicon.ico",
+              "src/assets/favicon.ico",
               "src/assets"
             ],
             "styles": [
-              "src/styles.scss"
+              "src/styles/main.scss",
+              "./node_modules/primeicons/primeicons.css",
+              "./node_modules/material-icons/iconfont/material-icons.scss",
+              "./node_modules/material-symbols/index.scss"
             ],
             "scripts": []
           },
@@ -39,8 +54,8 @@
               "budgets": [
                 {
                   "type": "initial",
-                  "maximumWarning": "500kb",
-                  "maximumError": "1mb"
+                  "maximumWarning": "4mb",
+                  "maximumError": "4mb"
                 },
                 {
                   "type": "anyComponentStyle",
@@ -90,12 +105,15 @@
               "src/assets"
             ],
             "styles": [
-              "src/styles.scss"
+              "src/styles/main.scss"
             ],
             "scripts": []
           }
         }
       }
     }
+  },
+  "cli": {
+    "analytics": false
   }
 }

@@ -1,0 +1,151 @@
+
+
+//FONTES
+
+@font-face {
+	font-family: 'caixastd-light';	
+	src: url('../assets/fonts/CAIXAStd-Light.ttf') format("opentype");
+}
+@font-face {
+	font-family: 'caixastd-bold';
+	src:url('../assets/fonts/CAIXAStd-Bold.ttf') format("opentype");
+}
+@font-face {
+	font-family: 'caixastd-book';	
+	src:url('../assets/fonts/CAIXAStd-Book.ttf') format("opentype");
+}
+@font-face {
+	font-family: 'caixastd-regular';
+	src:url('../assets//fonts/CAIXAStd-Regular.ttf') format("opentype");
+}
+
+$caixastd-bold: 'caixastd-bold',sans-serif;
+$caixastd-light:'caixastd-light',sans-serif;
+$caixastd-book: 'caixastd-book',sans-serif;
+$caixastd-regular: 'caixastd-regular',sans-serif;
+
+//CORES
+// -- CAIXA
+$azul-caixa: #005da8;
+$laranja-caixa: #f59300;
+$turquesa-caixa: #54bbab;
+$cinza-caixa:#D0E0E3;
+$branco-caixa:#FFFFFF;
+$ceu-caixa: #00B4E6;
+$uva-caixa: #B26F9B;
+$limao-caixa: #AFCA0B;
+$tangerina-caixa: #F9B000;
+$goiaba-caixa: #EF765E;
+
+
+
+$azul-alert:rgb(0,92,169);
+$verde-alert:rgb(14,118,57);
+$amarelo-alert:rgb(249,176,0);
+$vermelho-alert:rgb(245,28,31);
+
+//PALETA SIDSC
+
+$primary-10:#E5F1FC;
+$primary-30:#A0D2FC;
+$primary-50:#6DBAFA;
+$primary-70:#2D8AD8;
+$primary-90:#005CA9;
+$primary-110:#00437A;
+$primary-130:#002A4D;
+
+$secondary-10:#FFEFD6;
+$secondary-30:#FFD392;
+$secondary-50:#FDB548;
+$secondary-70:#F39200;
+$secondary-90:#D87B00;
+$secondary-110:#A65E00;
+$secondary-130:#663A00;
+
+$tertiary-10:#E4F7F4;
+$tertiary-30:#B9EBE3;
+$tertiary-50:#81D6C8;
+$tertiary-70:#54BBAB;
+$tertiary-90:#359485;
+$tertiary-110:#216E62;
+$tertiary-130:#03453B;
+
+$greyscale-10:#F7FAFA;
+$greyscale-30:#EBF1F2;
+$greyscale-50:#D0E0E3;
+$greyscale-70:#9EB2B8;
+$greyscale-90:#64747A;
+$greyscale-110:#404B52;
+$greyscale-130:#22292E;
+
+$ceu-10:#D0F5FF;
+$ceu-30:#6EDBFA;
+$ceu-50:#2EC8F3;
+$ceu-70:#00B4E6;
+$ceu-90:#008CB2;
+$ceu-110:#006480;
+$ceu-130:#003C4D;
+
+$uva-10:#F8EAF3;
+$uva-30:#EAC9DE;
+$uva-50:#CE97BB;
+$uva-70:#B26F9B;
+$uva-90:#93537D;
+$uva-110:#753C61;
+$uva-130:#4F213F;
+
+$limao-10:#F5FEC1;
+$limao-30:#DEF06D;
+$limao-50:#C5DE31;
+$limao-70:#AFCA0B;
+$limao-90:#99B103;
+$limao-110:#6D8000;
+$limao-130:#465200;
+
+$tangerina-10:#FFF3D6;
+$tangerina-30:#FCDD92;
+$tangerina-50:#FAC546;
+$tangerina-70:#F9B000;
+$tangerina-90:#D19400;
+$tangerina-110:#996C00;
+$tangerina-130:#664800;
+
+$goiaba-10:#FFEAE5;
+$goiaba-30:#FCBDB0;
+$goiaba-50:#F79481;
+$goiaba-70:#EF765E;
+$goiaba-90:#D8583F;
+$goiaba-110:#B23820;
+$goiaba-130:#801905;
+
+$positive-10:#E7F4EA;
+$positive-30:#A2D3AD;
+$positive-50:#5CB26E;
+$positive-70:#179231;
+$positive-90:#127527;
+$positive-110:#0D581C;
+$positive-130:#093A14;
+
+$attention-10:#FFF9E6;
+$attention-30:#FEE59B;
+$attention-50:#FDD150;
+$attention-70:#FCBE05;
+$attention-90:#CA9804;
+$attention-110:#977203;
+$attention-130:#654C02;
+
+$negative-10:#FFEAE5;
+$negative-30:#FCBDB0;
+$negative-50:#F79481;
+$negative-70:#EF765E;
+$negative-90:#D8583F;
+$negative-110:#B23820;
+$negative-130:#801905;
+
+$informative-10:#E5F6F8;
+$informative-30:#9BDAE5;
+$informative-50:#4FBED2;
+$informative-70:#04A2BF;
+$informative-90:#038299;
+$informative-110:#026173;
+$informative-130:#02414C;

@@ -1,0 +1,167 @@
+<h2 class="azul-caixa caixastd-bold mb-4">Simular Contratação</h2>
+
+<p-card>
+
+    @if(produtos_disponiveis?.length == 0){
+
+        <div class="sm:col-span-3 flex flex-col justify-center items-center">
+
+            <p>Nenhum produto disponível.</p>           
+    
+            <p-button 
+                [outlined]="true"
+                (onClick)="cadastrarProduto()"  
+                class="mt-4"
+                label="Criar Produto" />    
+        </div> 
+
+
+    }@else{
+    
+        @switch (etapa) {
+            @case(1){
+                <form *ngIf="formulario_simulacao" [formGroup]="formulario_simulacao" class="grid grid-cols-1 gap-3">
+    
+                    <div class="flex flex-col">
+                        <label for="produto">Produto</label>
+                        <p-dropdown 
+                            (onChange)="onProdutoSelect()"
+                            id="produto"
+                            class="my-1"
+                            styleClass="w-full"
+                            [options]="produtos_disponiveis" 
+                            formControlName="produto"
+                            optionValue="id"
+                            optionLabel="nome"/>
+                    </div>
+            
+                    <div class="flex flex-col">
+                        <label for="valorDesejado">Valor Desejado</label>
+                        <p-inputNumber 
+                            styleClass="w-full my-1"
+                            id="valorDesejado"
+                            maxFractionDigits="0"
+                            [min]="0.01"
+                            formControlName="valor"
+                            mode="decimal" />
+                    </div>
+            
+                    <div>
+                        <label for="prazo">Prazo Desejado</label>
+            
+                        <p-dropdown 
+                            id="prazo"
+                            emptyMessage="Escolha o produto para carregar os prazos disponíveis."
+                            styleClass="w-full my-1"
+                            [options]="prazos_disponiveis" 
+                            formControlName="prazo"
+                            optionValue="value"
+                            placeholder="Selecione um prazo"
+                            optionLabel="label"/>
+                    </div>
+            
+                    <div class="sm:col-span-1 flex justify-between">
+                        <p-button (onClick)="voltar()"
+                            icon="pi pi-angle-left"
+                            severity="secondary"
+                            label="Voltar"/>
+            
+                        <p-button 
+                            (onClick)="simular()"
+                            [disabled]="!formulario_simulacao.valid"                 
+                            icon="pi pi-dollar"
+                            label="Simular"/>                    
+                    </div>
+            
+                </form>
+            }
+    
+            @case(2){
+                <div class="simulacao grid grid-cols-2 gap-4">
+    
+                    <div>
+                        <p class="text-xs greyscale-90">Produto</p>
+                        <span class="azul-caixa caixastd-bold">
+                            {{simulacao?.produto?.nome}}
+                        </span>
+                    </div> 
+    
+                    
+                    <div class="text-right">
+                        <p class="text-xs greyscale-90">Valor Prestação</p>
+                        <span class="azul-caixa caixastd-bold">
+                            {{simulacao?.valor_parcela | number:'1.2-2'}}
+                        </span>
+                    </div> 
+                    
+                    <div>
+                        <p class="text-xs greyscale-90">Valor Solicitado</p>
+                        <span class="azul-caixa caixastd-bold">
+                            {{simulacao?.valor_solicitado | number:'1.2-2'}}
+                        </span>
+                    </div> 
+                    
+                    <div class="text-right">
+                        <p class="text-xs greyscale-90">Valor Total com Juros</p>
+                        <span class="azul-caixa caixastd-bold">
+                            {{simulacao?.valor_total| number:'1.2-2'}}
+                        </span>
+                    </div> 
+    
+                    <div>
+                        <p class="text-xs greyscale-90">Taxa de Juros Anual</p>
+                        <span class="azul-caixa caixastd-bold">
+                            {{((simulacao?.taxa_mensal ?? 0) * 100) | number:'1.2-2'}}%
+                        </span>
+                    </div> 
+                    
+                    <div class="text-right">
+                        <p class="text-xs greyscale-90">Taxa de Juros Mensal</p>
+                        <span class="azul-caixa caixastd-bold">
+                            {{(simulacao?.produto?.taxa_anual ?? 0) | number:'1.2-2'}}%
+                        </span> 
+                    </div> 
+    
+    
+                    
+                    <div class="col-span-2">
+                        <p class="text-xs greyscale-90">Parcelas</p>
+                        
+                        <p-table [value]="(simulacao?.parcelas ?? [])"
+                            styleClass="p-datatable-sm">
+                            <ng-template pTemplate="header">
+                                <tr>
+                                    <th class="azul-caixa">#</th>
+                                    <th class="azul-caixa">Juros</th>
+                                    <th class="text-center azul-caixa">Amorização</th>
+                                    <th class="text-right azul-caixa">Saldo</th>
+                                </tr>
+                            </ng-template>
+                            <ng-template pTemplate="body" let-parc>
+                                <tr>
+                                    <td>{{ parc.sequencial }}°</td>
+                                    <td>{{ parc.juros | number:'1.2-2'}}</td>
+                                    <td class="text-center">{{ parc.amortizacao | number:'1.2-2'}}</td>
+                                    <td class="text-right">{{ parc.saldo | number:'1.2-2' }}</td>
+                                </tr>
+                            </ng-template>
+                        </p-table>
+                    </div> 
+    
+    
+    
+                    <div class="col-span-2 flex justify-between">
+                        <p-button (onClick)="this.etapa = 1"
+                            icon="pi pi-angle-left"
+                            severity="secondary"
+                            label="Voltar"/>                        
+                    </div>
+    
+    
+                </div>
+            }
+        }  
+    }
+
+</p-card>
+

@@ -1,0 +1,75 @@
+<h2 class="azul-caixa caixastd-bold">Novo Produto</h2>
+<p class="mb-4 mt-2 azul-caixa">Entre com os dados para cadastrar um novo produto.</p>
+<p-card>
+
+
+    <form [formGroup]="formulario_produto" class="grid sm:grid-cols-3 grid-cols-1 gap-3">
+
+        <div class="flex flex-col">
+            <label for="nomeProduto">Nome do produto</label>
+            <input [maxLength]="120" 
+                pInputText class="mt-1" 
+                id="nomeProduto" 
+                formControlName="nome" 
+                (blur)="formulario_produto.controls.nome.updateValueAndValidity()"/>
+            <mensagem-validacao 
+                mensagemValidacao="O nome do produto é obrigatório"
+                [control]="formulario_produto.controls.nome" />
+        </div>
+
+        <div class="flex flex-col">
+            <label for="taxaAnual">Taxa anual</label>
+            <p-inputNumber [min]="0" 
+                class="mt-1" 
+                (onBlur)="formulario_produto.controls.taxa_anual.updateValueAndValidity()"
+                [minFractionDigits]="2" 
+                [maxFractionDigits]="2" 
+                styleClass="w-full"
+                formControlName="taxa_anual" 
+                inputId="taxaAnual" />
+
+            <mensagem-validacao 
+                mensagemValidacao="A taxa deve ser maior que zero."
+                [control]="formulario_produto.controls.taxa_anual" />            
+        </div>
+
+        <div class="flex flex-col">
+            <label for="prazoMaximo">Prazo máximo</label>
+            <p-inputNumber [min]="1" 
+                class="mt-1" 
+                styleClass="w-full" 
+                [max]="120" 
+                inputId="prazoMaximo" 
+                (onBlur)="formulario_produto.controls.prazo_maximo.updateValueAndValidity()"
+                formControlName="prazo_maximo" />
+
+            
+            <mensagem-validacao 
+                mensagemValidacao="O prazo máximo deve ser maior que zero."
+                [control]="formulario_produto.controls.prazo_maximo" />
+            
+        </div>
+
+        <div class="sm:col-span-3 flex justify-between">
+
+            <p-button (onClick)="voltar()"
+                icon="pi pi-angle-left" 
+                severity="secondary" 
+                label="Voltar" />
+
+            <div (mouseover)="onBtnCriarProdutoMouseOver()">
+                <p-button 
+                    (onClick)="cadastrarProduto()"
+                    [disabled]="!formulario_produto.valid"                 
+                    icon="pi pi-plus"
+                    label="Criar Produto" />
+            </div>
+        </div>
+
+    </form>
+
+</p-card>
+<!-- 
+<pre>
+    {{formulario_produto.value | json}}
+</pre> -->

@@ -1,0 +1,31 @@
+@import 'main.scss';
+
+$nav-bar-height: 70px;
+
+.container-da-pagina {
+
+    display: grid;
+    grid-template-rows: $nav-bar-height auto;
+    grid-template-areas: "nav-bar", "conteudo-da-pagina";
+
+    #nav-bar {
+        grid-area: "nav-bar";
+        background-color: $azul-caixa;
+        box-shadow: 0 0px 15px -3px rgb(0 0 0 / 1), 0 0px 6px -4px rgb(0 0 0 / 1);
+        z-index: 1;
+        padding: 1rem;
+        display: flex;
+        align-items: center;
+        img{
+            max-height: 60%;
+        }
+    }
+
+    #conteudo-da-pagina {
+        padding: 2rem;
+        grid-area: "conteudo-da-pagina";
+        min-height: calc(100vh - $nav-bar-height);
+        z-index: 0;
+        background-color: $greyscale-10;
+    }
+}

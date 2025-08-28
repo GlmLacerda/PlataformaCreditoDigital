@@ -1,0 +1,106 @@
+@import './variaveis.scss';
+
+@mixin bg-color($color, $opacity) {
+    background-color: rgba($color, calc($opacity / 100));
+}
+
+//FONT COLOR
+.azul-caixa {
+    color: $azul-caixa;
+}
+
+.laranja-caixa {
+    color: $laranja-caixa;
+}
+
+.turquesa-caixa {
+    color: $turquesa-caixa;
+}
+
+.uva-caixa {
+    color: $uva-caixa;
+}
+
+.ceu-caixa {
+    color: $ceu-caixa;
+}
+
+.tangerina-caixa {
+    color: $tangerina-caixa;
+}
+
+.limao-caixa {
+    color: $limao-caixa;
+}
+
+.goiaba-caixa {
+    color: $goiaba-caixa;
+}
+
+.cinza-caixa {
+    color: $cinza-caixa;
+}
+
+.azul-alert {
+    color: $azul-alert;
+}
+
+.vermelho-alert {
+    color: $vermelho-alert;
+}
+
+.amarelo-alert {
+    color: $amarelo-alert;
+}
+
+.verde-alert {
+    color: $verde-alert;
+}
+
+.greyscale-70{
+    color: $greyscale-70;
+}
+.greyscale-90{
+    color: $greyscale-90;
+}
+
+.greyscale-110{
+    color: $greyscale-110;
+}
+
+//BACKGROUND
+.bg-azul-caixa {
+    @include bg-color($azul-caixa, 100)
+}
+
+.bg-laranja-caixa {
+    @include bg-color($laranja-caixa, 100)
+}
+
+.bg-turquesa-caixa {
+    @include bg-color($turquesa-caixa, 100)
+}
+
+.bg-uva-caixa {
+    @include bg-color($uva-caixa, 100)
+}
+
+.bg-ceu-caixa {
+    @include bg-color($ceu-caixa, 100)
+}
+
+.bg-tangerina-caixa {
+    @include bg-color($tangerina-caixa, 100)
+}
+
+.bg-limao-caixa {
+    @include bg-color($limao-caixa, 100)
+}
+
+.bg-goiaba-caixa {
+    @include bg-color($goiaba-caixa, 100)
+}
+
+.bg-cinza-caixa {
+    @include bg-color($cinza-caixa, 100)
+}

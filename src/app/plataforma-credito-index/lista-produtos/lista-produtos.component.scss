@@ -1,0 +1,48 @@
+@import 'main.scss';
+
+.container-credito {
+    padding: 1em;
+    border-radius: 0.3rem;
+    border: solid $azul-caixa .05px;
+    display: flex;
+    flex-direction: column;
+
+    h4 {
+        color: $azul-caixa;
+        margin-bottom: 0.5em;
+    }
+
+    section {
+
+        display: flex;
+        justify-content: space-between;
+
+        div {
+            display: flex;
+            flex-direction: column;
+
+            label {
+                font-size: .8em;
+                color: $greyscale-90;
+                margin-top: .15em;
+            }
+
+            span {
+                color: $azul-caixa;
+            }
+        }
+    }
+
+    .btn-simular {
+        // text-decoration: underline;
+        min-width: 100%;
+        text-align: center;
+        border: $turquesa-caixa .2px solid ;
+        border-radius: .2em;
+        padding:  .5em 1em;
+        cursor: pointer;
+        color: $turquesa-caixa;
+        font-size: .9em;
+        margin-top: .7em;
+    }
+}

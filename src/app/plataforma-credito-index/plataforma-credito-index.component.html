@@ -1,0 +1,38 @@
+<div class="grid sm:grid-cols-3 grid-cols-1 gap-10">
+    
+    <div>
+        <p-card class="cursor-pointer" (click)="goTo('cadastrar-produto')">
+            <div class="text-center azul-caixa">
+                <span class="material-icons-outlined mb-2  ">
+                    add
+                </span>
+                <p>Novo Produto</p>
+            </div>
+        </p-card>
+    </div>    
+
+    <div>
+
+        <p-card class="cursor-pointer" (click)="goTo('listar-produtos')">
+            <div class="text-center  azul-caixa">
+                <span class="material-icons-outlined mb-2">
+                    wallet
+                </span>
+                <p>Linhas de Crédito</p>
+            </div>
+        </p-card>
+    </div> 
+
+    <div>
+
+        <p-card class="cursor-pointer" (click)="goTo('simular-emprestimo')">
+            <div class="text-center  azul-caixa">
+                <span class="material-icons-outlined mb-2">
+                    attach_money
+                </span>
+                <p>Simular Contratação</p>
+            </div>
+        </p-card>
+    </div>
+
+</div>
